@@ -1,0 +1,316 @@
+:root {
+  --primary-medical: #0066cc;
+  --primary-dark: #004499;
+  --secondary-medical: #00a86b;
+  --accent-medical: #ff6b35;
+  --neutral-light: #f8fafc;
+  --neutral-medium: #64748b;
+  --neutral-dark: #1e293b;
+  --white: #ffffff;
+  --shadow-light: 0 2px 8px rgba(0, 102, 204, 0.1);
+  --shadow-medium: 0 4px 16px rgba(0, 102, 204, 0.15);
+  --shadow-strong: 0 8px 24px rgba(0, 102, 204, 0.2);
+}
+
+/* Estilos generales*/
+.services {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--neutral-dark);
+  position: relative;
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 102, 204, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0, 168, 107, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* Encabezado*/
+.services-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.services-header h1 {
+  font-size: 3rem;
+  color: var(--primary-medical);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  position: relative;
+  letter-spacing: -1px;
+}
+
+.services-header h1::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-medical), var(--secondary-medical));
+  margin: 1rem auto;
+  border-radius: 2px;
+}
+
+.services-header p {
+  font-size: 1.25rem;
+  color: var(--neutral-medium);
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Sección de tarjetas*/
+.services-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Tarjetas de servicio */
+.service-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-light);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 102, 204, 0.1);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--primary-medical), var(--secondary-medical));
+  border-radius: 20px 20px 0 0;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(0, 102, 204, 0.05) 0%, transparent 70%);
+  transition: all 0.4s ease;
+  z-index: 0;
+}
+
+.service-card:hover::after {
+  top: -25%;
+  right: -25%;
+  transform: scale(1.2);
+}
+
+.service-card:hover {
+  transform: translateY(-12px);
+  box-shadow: var(--shadow-strong);
+  border-color: var(--primary-medical);
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  color: var(--primary-medical);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.service-card p {
+  font-size: 1rem;
+  color: var(--neutral-medium);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 2rem;
+}
+
+/* Botón de acción en cada tarjeta */
+.service-card .service-button {
+  background: linear-gradient(135deg, var(--primary-medical), var(--primary-dark));
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.service-card .service-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.service-card .service-button:hover::before {
+  left: 100%;
+}
+
+.service-card .service-button:hover {
+  background: linear-gradient(135deg, var(--secondary-medical), var(--primary-medical));
+  transform: translateY(-2px);
+}
+
+/* Colores específicos por tarjeta */
+.service-card:nth-child(1) {
+  border-top: 6px solid var(--primary-medical);
+}
+
+.service-card:nth-child(2) {
+  border-top: 6px solid var(--secondary-medical);
+}
+
+.service-card:nth-child(3) {
+  border-top: 6px solid var(--accent-medical);
+}
+
+.service-card:nth-child(4) {
+  border-top: 6px solid var(--primary-dark);
+}
+
+/* Sección adicional de información */
+.services-info {
+  margin-top: 5rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.services-info h2 {
+  font-size: 2.5rem;
+  color: var(--primary-medical);
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.services-info p {
+  font-size: 1.1rem;
+  color: var(--neutral-medium);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+
+.services-cta {
+  background: linear-gradient(135deg, var(--secondary-medical), var(--primary-medical));
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--shadow-medium);
+}
+
+.services-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .services {
+    padding: 3rem 1rem;
+  }
+  
+  .services-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .services-header p {
+    font-size: 1.1rem;
+  }
+  
+  .services-cards {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .service-card {
+    padding: 2rem;
+  }
+  
+  .service-card h3 {
+    font-size: 1.3rem;
+  }
+  
+  .services-info h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.service-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.service-card:nth-child(1) { animation-delay: 0.1s; }
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Efectos adicionales */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.service-card:hover h3 {
+  animation: pulse 1s ease-in-out;
+}
